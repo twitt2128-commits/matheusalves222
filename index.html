@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Para você 🌸</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#2a1b47,#000);
+overflow:hidden;
+font-family:Arial;
+}
+
+/* caixa central */
+.card{
+position:relative;
+padding:60px 120px;
+border-radius:20px;
+background:rgba(10,10,30,0.8);
+box-shadow:0 0 40px #ff2a6d;
+}
+
+/* botão */
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#ff4b7d;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* flores */
+.flower{
+position:absolute;
+bottom:-50px;
+width:60px;
+height:60px;
+background:radial-gradient(circle,#ff9af5,#9c4dff);
+border-radius:50%;
+animation:float 6s infinite linear;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(0.8);
+}
+100%{
+transform:translateY(-120vh) scale(1.2);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/kPa7bsKwL-c?autoplay=1&loop=1&playlist=kPa7bsKwL-c"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<div class="card">
+<button onclick="alert('Você é muito especial pra mim 🌸')">
+Clique aqui
+</button>
+</div>
+
+<script>
+
+function createFlower(){
+const flower=document.createElement("div")
+flower.className="flower"
+
+flower.style.left=Math.random()*100+"vw"
+flower.style.animationDuration=(4+Math.random()*5)+"s"
+
+document.body.appendChild(flower)
+
+setTimeout(()=>flower.remove(),9000)
+}
+
+setInterval(createFlower,400)
+
+</script>
+
+</body>
+</html>
